@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package post_v1;
+
+option go_package = "github.com/RSODA/postprotov1;postprotov1";
+
+service PostV1 {
+  rpc Create(CreateRequest) returns (CreateResponse);
+  rpc Get(GetRequest) returns (GetResponse);
+}
+
+message PostInfo {
+  string title = 1;
+  string content = 2;
+  string author = 3;
+  string isPublic = 4;
+}
+
+message CreateRequest {
+  PostInfo info = 1;
+}
+
+message CreateResponse {
+  string title = 1;
+}
+
+message GetRequest {
+  string title = 1;
+}
+
+message GetResponse {
+  PostInfo post = 1;
+}
